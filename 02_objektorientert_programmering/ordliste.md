@@ -83,6 +83,9 @@ Engelsk står i parentes når feilmeldinger eller nettsider bruker det engelske 
 |---|---|---|
 | **algoritme** | en oppskrift i trinn som løser et problem | finn det største tallet i en liste |
 | **pseudokode** | en algoritme skrevet med ord og faste nøkkelord. Kan ikke kjøres | `SET x TO 5`, `DISPLAY x` |
+| **sporingstabell** | en tabell med én kolonne per variabel, der du skriver ny verdi for hver endring | se pseudokode i kapittel 7 |
+| **flytskjema** | en algoritme tegnet som figurer og piler. Rombe er et valg | se `flytskjema.md` i kapittel 7 |
+| **grenseverdi** | verdien der svaret skifter. Der gjemmer feilene seg | 15 og 16 år for barnebillett |
 
 ---
 

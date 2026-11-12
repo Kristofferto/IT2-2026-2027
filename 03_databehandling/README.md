@@ -18,7 +18,8 @@ Filene fra timene står nederst, under [Filene i kapittelet](#filene-i-kapittele
 [Stygge filer](#10-stygge-filer) ·
 [Filtrere](#11-filtrere-og-gruppere) ·
 [Kjeden](#12-hele-kjeden) ·
-[Feller](#13-fellene-som-tar-flest)
+[Brukervalg](#13-når-brukeren-velger) ·
+[Feller](#14-fellene-som-tar-flest)
 
 ---
 
@@ -555,7 +556,67 @@ Datalabben på fagdagen gjorde det samme med objekter: hver rad i fila ble et `S
 
 ---
 
-## 13. Fellene som tar flest
+## 13. Når brukeren velger
+
+```python
+def velg_fra_meny(valg):
+    """Viser valgene med nummer, og returnerer det brukeren velger."""
+    for nummer in range(len(valg)):
+        print(f'{nummer + 1:>3}. {valg[nummer]}')
+    while True:
+        try:
+            svar = int(input('Velg et nummer: '))
+            if 1 <= svar <= len(valg):
+                return valg[svar - 1]
+            print(f'Velg et tall fra 1 til {len(valg)}.')
+        except ValueError:
+            print('Skriv et tall.')
+
+
+fylke = velg_fra_meny(list(friluft.columns))
+print(friluft[fylke].sort_values())                       # stigende
+print(friluft[fylke].sort_values(ascending=False).head(3))  # de tre største
+print(friluft.sum(axis=1))                                # sum for hver rad
+```
+
+`input()` venter på brukeren og gir alltid **tekst**. `int()` gjør teksten om til tall, og gir `ValueError` hvis det ikke går. Da spør `except` på nytt i stedet for å krasje.
+
+En **meny med nummer** er tryggere enn å la brukeren skrive navnet. Skrivefeil blir umulige. Brukeren ser 1 til n, men lista har plass 0 til n − 1, derfor `svar - 1`.
+
+`sort_values()` sorterer en kolonne. `head(3)` tar de tre første. `sum(axis=1)` summerer langs hver rad, på tvers av kolonnene. Uten `axis=1` får du én sum per kolonne.
+
+Skriv en kommentar øverst i programmet om valgene du gjør med datasettet. Eksamen ber om det.
+
+**På eksamen:** de fire siste eksamenene lar brukeren velge: kjønn i V2024 oppgave 9, kolonne og periode i H2024 oppgave 9, fylke i V2025 oppgave 8 og fagområde i H2025 oppgave 7. Hele V2025 oppgave 8 med løsning ligger i [`dataanalyse_brukervalg`](../07_repetisjon_og_eksamen/dataanalyse_brukervalg).
+
+### Oppgave
+
+Brukeren har skrevet `' oslo '`. Finn riktig fylke i lista `['Østfold', 'Oslo', 'Møre og Romsdal']`, uansett store og små bokstaver og mellomrom. Skriv en melding hvis fylket ikke finnes.
+
+<details><summary>Løsning</summary>
+
+```python
+fylker = ['Østfold', 'Oslo', 'Møre og Romsdal']
+svar = ' oslo '
+
+funnet = None
+for fylke in fylker:
+    if fylke.lower() == svar.strip().lower():
+        funnet = fylke
+
+if funnet is None:
+    print(f'Finner ikke {svar.strip()}')
+else:
+    print(f'Du valgte {funnet}')
+```
+
+`strip()` fjerner mellomrom, og `lower()` gjør begge til små bokstaver før de sammenlignes. `funnet` er det riktige navnet fra lista, så det kan brukes i `friluft[funnet]`.
+
+</details>
+
+---
+
+## 14. Fellene som tar flest
 
 | Felle | Hva som skjer |
 |---|---|
@@ -572,6 +633,10 @@ Datalabben på fagdagen gjorde det samme med objekter: hver rad i fila ble et `S
 | `and` i stedet for `&` i pandas | `ValueError` |
 | betingelser uten parentes rundt | feil svar eller feilmelding |
 | radnummer i stedet for `loc['navn']` | feil rad når tabellen endres |
+| regner med tallet fra `input()` | `TypeError`, fordi det er tekst. Bruk `int()` |
+| ingen sjekk av det brukeren skrev | `KeyError` når fylket er feilstavet |
+| `valg[svar]` i stedet for `valg[svar - 1]` | feil valg, eller `IndexError` på det siste |
+| `sum()` uten `axis=1` | én sum per kolonne i stedet for per rad |
 
 ---
 
@@ -582,6 +647,7 @@ Datalabben på fagdagen gjorde det samme med objekter: hver rad i fila ble et `S
 | [`3A_graftegning`](3A_graftegning) | 42 | `plot`, `scatter`, `bar`, `barh`, `pie`, `hist`, tittel og aksetitler, `legend`, `grid`, `subplot`, `savefig` |
 | [`3B_filer_og_datasett`](3B_filer_og_datasett) | 43 | lese og skrive filer, `encoding`, CSV med `csv.reader`, JSON, pandas: lese, filtrere, gruppere |
 | [`datalabben`](datalabben) | 44 | fagdagen: 600 bysykkelturer gjort om til objekter og analysert |
+| [`dataanalyse_brukervalg`](../07_repetisjon_og_eksamen/dataanalyse_brukervalg) | 47 | ligger i kapittel 7: eksamen V2025 oppgave 8, der brukeren velger fylke |
 
 ### 3A Graftegning
 

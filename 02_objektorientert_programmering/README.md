@@ -18,7 +18,8 @@ Filene fra timene står nederst, under [Filene i kapittelet](#filene-i-kapittele
 [Fire ord](#8-fire-ord-fra-eksamen) ·
 [UML](#9-uml-klassediagram) ·
 [Forhold](#10-fem-slags-forhold) ·
-[Feller](#11-fellene-som-tar-flest)
+[Flytskjema](#11-flytskjema-og-sporingstabell) ·
+[Feller](#12-fellene-som-tar-flest)
 
 ---
 
@@ -619,7 +620,81 @@ class Hus:
 
 ---
 
-## 11. Fellene som tar flest
+## 11. Flytskjema og sporingstabell
+
+```
+SET n TO 1
+SET sum TO 0
+WHILE n LESSER THAN OR EQUAL TO 4
+    SET sum TO sum + n * n
+    INCREMENT n
+ENDWHILE
+DISPLAY sum
+```
+
+```
+  n    sum
+  1    0
+  1    1
+  2    5
+  3    14
+  4    30
+  5         n er 5, løkka stopper. Vises: 30
+```
+
+En **sporingstabell** har én kolonne per variabel. Skriv en ny linje hver gang en verdi endrer seg. Det er den sikreste måten å finne hva pseudokode viser, og den slår å gjette.
+
+Et **flytskjema** er en algoritme tegnet som figurer og piler. Avrundet boks er start og stopp, skjev boks er `READ` og `DISPLAY`, rektangel er en handling, og en rombe er et valg med ja og nei. En rombe med en pil som går tilbake, er en løkke. Se [`flytskjema.md`](../07_repetisjon_og_eksamen/pseudokode_og_flytskjema/flytskjema.md) for figurer og hvordan du tegner på eksamen.
+
+«Til og med n» blir `range(1, n + 1)`, fordi `range` stopper før sluttverdien.
+
+**På eksamen:** flytskjema i V2023 oppgave 4 og V2024 oppgave 5c, og tegn et flytskjema i H2023 oppgave 5. Sorter linjer i V2023 oppgave 5, V2024 oppgave 4 og H2024 oppgave 4. Mer trening i [`pseudokode_og_flytskjema`](../07_repetisjon_og_eksamen/pseudokode_og_flytskjema).
+
+### Oppgave
+
+Lag en sporingstabell, og finn hva som vises. Sjekk med Python.
+
+```
+SET a TO 1
+SET b TO 1
+WHILE b LESSER THAN 20
+    SET c TO a + b
+    SET a TO b
+    SET b TO c
+ENDWHILE
+DISPLAY a, b
+```
+
+<details><summary>Løsning</summary>
+
+```
+  a    b    c
+  1    1
+  1    2    2
+  2    3    3
+  3    5    5
+  5    8    8
+  8    13   13
+  13   21   21     21 er ikke under 20, løkka stopper
+```
+
+Det vises `13 21`.
+
+```python
+a = 1
+b = 1
+while b < 20:
+    c = a + b
+    a = b
+    b = c
+print(a, b)
+```
+
+</details>
+
+---
+
+## 12. Fellene som tar flest
 
 | Felle | Hva som skjer |
 |---|---|
@@ -635,6 +710,8 @@ class Hus:
 | `super().__init__(self, navn)` | `self` sendes to ganger, `TypeError` |
 | `__init__` tegnet i UML | konstruktøren tegnes ikke |
 | subklassen gjentar arvede attributter i UML | diagrammet er feil |
+| «til og med n» skrevet som `range(1, n)` | siste tall blir borte |
+| gjetter hva pseudokode viser | lag sporingstabell, det tar to minutter |
 
 ---
 
