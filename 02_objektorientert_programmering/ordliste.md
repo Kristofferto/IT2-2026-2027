@@ -10,6 +10,7 @@ Engelsk står i parentes når feilmeldinger eller nettsider bruker det engelske 
 [Arv](#4-arv-og-de-fire-ordene) ·
 [Pseudokode](#5-pseudokode) ·
 [UML](#6-uml) ·
+[Systemutvikling](#7-systemutvikling) ·
 [Ord som ligner](#ord-som-ligner)
 
 ---
@@ -106,6 +107,37 @@ Engelsk står i parentes når feilmeldinger eller nettsider bruker det engelske 
 
 ---
 
+## 7. Systemutvikling
+
+| Ord | Betyr | Eksempel |
+|---|---|---|
+| **systemutvikling** | måten et team planlegger, lager, tester og leverer et program på | |
+| **fossefallsmodellen** | krav, design, koding, testing og levering, ett steg ferdig før neste | programvare til medisinsk utstyr |
+| **smidig utvikling** (agile) | programmet lages i små biter som leveres og vises ofte | apper og spill |
+| **scrum** | den mest brukte smidige metoden, med sprinter og faste møter | |
+| **sprint** | en periode på én til fire uker der teamet lager noen punkter fra produktkøen | |
+| **produktkø** (backlog) | lista over alt programmet skal kunne, viktigst øverst | |
+| **brukerhistorie** | et krav skrevet fra brukerens side | «Som student vil jeg få rabatt, slik at …» |
+| **akseptansekriterier** | det som må virke før en brukerhistorie er ferdig. Blir til tester | barn til og med 15 år betaler 30 kr |
+| **daglig standup** | kort møte hver dag: hva gjorde jeg, hva gjør jeg, hva stopper meg | |
+| **sprintgjennomgang** | teamet viser kunden det som virker etter sprinten | |
+| **retrospektiv** | teamet ser tilbake: hva gikk bra, hva gjør vi annerledes | |
+| **produkteier** | bestemmer hva som er viktigst i produktkøen | |
+| **scrum-master** | passer på at teamet følger metoden og ikke blir stoppet | |
+| **kanban** | en tavle med «Å gjøre», «Pågår» og «Ferdig», uten sprinter | |
+| **testplan** | en tabell over tester: input, forventet resultat og faktisk resultat | eksamen V2023, oppgave 6 |
+| **regresjonstest** | å kjøre de gamle testene på nytt etter en endring | |
+| **versjonskontroll** | et system som husker alle versjoner av filene, og hvem som endret hva | git |
+| **repo** (repository) | mappa med prosjektet og hele historikken | elevrepoet på GitHub |
+| **commit** | et lagret øyeblikksbilde av filene, med en melding om hva som er endret | «Legg til studentrabatt» |
+| **gren** (branch) | en egen versjon der du kan prøve noe uten å ødelegge hovedversjonen | |
+| **merge** | å slå sammen en gren med hovedversjonen | |
+| **konflikt** | to har endret samme linje, og git må få vite hvem som har rett | |
+| **pull request** | en forespørsel om å få en gren merget, så andre kan se over koden først | |
+| **GitHub** | et nettsted som lagrer git-repoer, så et team kan dele dem | |
+
+---
+
 ## Ord som ligner
 
 | Disse | Forskjellen |
@@ -122,3 +154,6 @@ Engelsk står i parentes når feilmeldinger eller nettsider bruker det engelske 
 | aggregering og komposisjon | kan delen leve videre uten helheten? Ja: aggregering. Nei: komposisjon |
 | assosiasjon og avhengighet | assosiasjon er et attributt som varer. Avhengighet er bare i én metode |
 | generalisering i UML og i ord | i UML er det streken med trekant. I ord er det superklassen |
+| fossefall og smidig | fossefall planlegger alt først. Smidig leverer litt og endrer underveis |
+| testplan og testprogram | testplanen er tabellen over hva som skal testes. Testprogrammet er koden som gjør det |
+| git og GitHub | git er programmet som husker versjonene. GitHub er et nettsted som lagrer git-repoer |

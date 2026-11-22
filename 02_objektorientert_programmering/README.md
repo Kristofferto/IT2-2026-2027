@@ -19,7 +19,8 @@ Filene fra timene står nederst, under [Filene i kapittelet](#filene-i-kapittele
 [UML](#9-uml-klassediagram) ·
 [Forhold](#10-fem-slags-forhold) ·
 [Flytskjema](#11-flytskjema-og-sporingstabell) ·
-[Feller](#12-fellene-som-tar-flest)
+[Systemutvikling](#12-systemutvikling-og-testplan) ·
+[Feller](#13-fellene-som-tar-flest)
 
 ---
 
@@ -694,7 +695,78 @@ print(a, b)
 
 ---
 
-## 12. Fellene som tar flest
+## 12. Systemutvikling og testplan
+
+| | Fossefall | Smidig (scrum) |
+|---|---|---|
+| Slik | krav, design, koding, testing og levering, ett steg ferdig før neste | små biter som vises til kunden etter hver sprint |
+| Passer når | kravene står fast og feil er farlige | kravene vil endre seg |
+| Ulempen | kunden ser programmet først til slutt | mindre dokumentasjon og oversikt |
+
+En **brukerhistorie** er et krav skrevet fra brukerens side: «Som student vil jeg få 25 % rabatt, slik at jeg har råd til å reise.» **Akseptansekriteriene** sier når den er ferdig, og blir til tester.
+
+En **testplan** er en tabell over tester med input og forventet resultat. Test **grenseverdiene**, der svaret skifter. Der gjemmer feilene seg.
+
+```python
+def billettpris(alder):
+    if alder <= 15:
+        return 30
+    elif alder >= 67:
+        return 35
+    else:
+        return 50
+
+
+testplan = [(12, 30), (15, 30), (16, 50), (66, 50), (67, 35)]
+for alder, forventet in testplan:
+    assert billettpris(alder) == forventet, f'Alder {alder}'
+print('Alle testene består')
+```
+
+Kjør hele testplanen på nytt etter hver endring. Det heter **regresjonstesting**.
+
+**git** husker alle versjonene av filene. En **commit** er et lagret øyeblikksbilde med en melding, en **gren** er en egen versjon du kan prøve ting i, og **GitHub** er nettstedet som lagrer repoet. Se ordlista for resten av ordene.
+
+**På eksamen:** V2023 oppgave 6 ga en testplan og pseudokode med logiske feil. Eleven skulle kjøre testene, finne feilene og rette dem.
+
+### Oppgave
+
+Frakt koster 49 kr opp til og med 2 kg, 99 kr opp til og med 10 kg, og 199 kr over det. Vekt på 0 eller mindre skal gi `ValueError`. Lag funksjonen `frakt(vekt)` og en testplan med assert som tester alle grenseverdiene.
+
+<details><summary>Løsning</summary>
+
+```python
+def frakt(vekt):
+    if vekt <= 0:
+        raise ValueError('Vekten må være større enn 0.')
+    if vekt <= 2:
+        return 49
+    elif vekt <= 10:
+        return 99
+    else:
+        return 199
+
+
+testplan = [(0.1, 49), (2, 49), (2.1, 99), (10, 99), (10.1, 199)]
+for vekt, forventet in testplan:
+    assert frakt(vekt) == forventet, f'{vekt} kg ga {frakt(vekt)}'
+
+for vekt in [0, -1]:
+    try:
+        frakt(vekt)
+        print(f'{vekt} kg ga ingen feil')
+    except ValueError:
+        pass
+print('Alle testene består')
+```
+
+Grenseverdiene er 2 og 10, og 0. Test like under og like over hver av dem.
+
+</details>
+
+---
+
+## 13. Fellene som tar flest
 
 | Felle | Hva som skjer |
 |---|---|
@@ -712,6 +784,8 @@ print(a, b)
 | subklassen gjentar arvede attributter i UML | diagrammet er feil |
 | «til og med n» skrevet som `range(1, n)` | siste tall blir borte |
 | gjetter hva pseudokode viser | lag sporingstabell, det tar to minutter |
+| tester bare vanlige verdier | feil ved grensene slipper gjennom |
+| sjekker ugyldige verdier sist | -1 blir «Ikke bestått» i stedet for ugyldig |
 
 ---
 
@@ -739,3 +813,5 @@ print(a, b)
 |---|---|
 | `2B_uml_gjennomgang.py` | de tre feltene i boksen, arv, antall i hver ende av en strek, og de fem slags forholdene |
 | `2B_uml_oppgaver.py` | oppgave 1–4 tegnes for hånd, 5 og 6 kodes, 7 er eksamensoppgaver |
+| `2B_systemutvikling_gjennomgang.py` | fossefall og scrum, brukerhistorier, testplan, sprint og git |
+| `2B_systemutvikling_oppgaver.py` | oppgavene, med eksamen V2023 oppgave 6 om testplan |
