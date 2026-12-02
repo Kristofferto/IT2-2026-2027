@@ -1,6 +1,6 @@
 # 4 Grafikk, brukergrensesnitt og animasjon — oppsummering
 
-Tegning med tkinter og bevegelse (uke 49), simulering på rutenett (uke 50), taster, klikk og knapper (uke 51), og spill med klasser og kollisjon (uke 1).
+Tegning med tkinter og bevegelse (uke 49), simulering på rutenett (uke 50), taster, klikk og knapper, og spill med klasser og kollisjon (uke 1).
 
 Kapittelet bygger på klasser fra kapittel 2. Hver ting som beveger seg, er et objekt som vet hvor det er og kan tegne seg selv. Det er akkurat det simuleringsoppgaven på eksamen ber om.
 
@@ -13,7 +13,8 @@ tkinter følger med Python, så du trenger ikke installere noe.
 [Rutenett](#3-rutenett-med-to-løkker) ·
 [Bevegelse](#4-bevegelse-med-after) ·
 [Objekter](#5-objekter-som-tegner-seg-selv) ·
-[Feller](#6-fellene-som-tar-flest)
+[Simulering](#6-simulering-på-rutenett) ·
+[Feller](#7-fellene-som-tar-flest)
 
 ---
 
@@ -278,7 +279,84 @@ Kanten sjekkes med radius 10, så ballen snur når kanten av ballen treffer vegg
 
 ---
 
-## 6. Fellene som tar flest
+## 6. Simulering på rutenett
+
+```python
+class Celle:
+    def __init__(self):
+        self.levende = random.random() < 0.3      # 30 % sjanse for å starte levende
+
+    def farge(self):
+        if self.levende:
+            return 'black'
+        return 'white'
+
+
+rutenett = []
+for rad in range(RADER):
+    rekke = []
+    for kol in range(KOLONNER):
+        rekke.append(Celle())
+    rutenett.append(rekke)
+
+celle = rutenett[rad][kol]                          # rad først, så kolonne
+```
+
+Et rutenett er en **liste med lister**. `rutenett[rad][kol]` er ett `Celle`-objekt.
+
+`random.random() < 0.3` er sann i 30 % av tilfellene. Slik lager du sannsynlighet: et tre vokser med 0,3 % sjanse, lynet slår ned med 0,03 %.
+
+**Oppdater alle cellene samlet.** Regn ut den nye tilstanden for alle cellene først, og endre dem etterpå. Endrer du én og én, påvirker de nye verdiene naboene i samme steg.
+
+**Naboene** til `(rad, kol)` er de åtte rutene rundt. Sjekk at naboen er innenfor rutenettet før du bruker den.
+
+**På eksamen:** V2024 oppgave 10 (Game of Life, «alle cellene skal oppdateres samlet») og V2025 oppgave 9 (skogbrann som sprer seg til nabotrærne).
+
+### Oppgave
+
+Skriv funksjonen `antall_naboer(rutenett, rad, kol)`, som teller hvor mange av de åtte naboene som er levende. Test den på et 3 × 3-rutenett der alle er levende. Midtcella skal ha 8, og et hjørne 3.
+
+<details><summary>Løsning</summary>
+
+```python
+class Celle:
+    def __init__(self, levende):
+        self.levende = levende
+
+
+def antall_naboer(rutenett, rad, kol):
+    antall = 0
+    for dr in [-1, 0, 1]:
+        for dk in [-1, 0, 1]:
+            if dr == 0 and dk == 0:
+                continue                         # cella selv er ikke en nabo
+            r = rad + dr
+            k = kol + dk
+            if 0 <= r < len(rutenett) and 0 <= k < len(rutenett[0]):
+                if rutenett[r][k].levende:
+                    antall += 1
+    return antall
+
+
+rutenett = []
+for rad in range(3):
+    rekke = []
+    for kol in range(3):
+        rekke.append(Celle(True))
+    rutenett.append(rekke)
+
+assert antall_naboer(rutenett, 1, 1) == 8
+assert antall_naboer(rutenett, 0, 0) == 3
+print('Testene består')
+```
+
+`dr` og `dk` går fra −1 til 1, så de to løkkene besøker de ni rutene rundt og med cella. `continue` hopper over cella selv.
+
+</details>
+
+---
+
+## 7. Fellene som tar flest
 
 | Felle | Hva som skjer |
 |---|---|
@@ -289,6 +367,8 @@ Kanten sjekkes med radius 10, så ballen snur når kanten av ballen treffer vegg
 | `while True` eller `time.sleep` i stedet for `after` | vinduet henger og tegnes aldri |
 | glemt `lerret.delete('all')` | figuren lager et spor |
 | `after(20, oppdater())` med parentes | funksjonen kaller seg selv med en gang, og programmet krasjer med `RecursionError` |
+| oppdaterer cellene én og én | de nye verdiene påvirker naboene i samme steg |
+| nabo utenfor rutenettet | `IndexError`, eller `rutenett[-1]` som gir raden i den andre enden |
 
 ---
 
@@ -313,4 +393,5 @@ Hver fil med tkinter åpner ett vindu per seksjon eller oppgave. Lukk vinduet, s
 | Fil | Hva det er |
 |---|---|
 | `4B_okt1_gjennomgang.py` | `after`, en ball som spretter, ballen som objekt, mange baller og polymorfisme |
+| `4B_okt2_gjennomgang.py` | Game of Life fra eksamen V2024 oppgave 10, med testprogram og klikk |
 | `4B_oppgaver.py` | oppgave 1–5 hører til økt 1, 6–9 til økt 2 |
