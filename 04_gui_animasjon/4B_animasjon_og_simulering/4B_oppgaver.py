@@ -71,7 +71,7 @@ Bruk Celle og Brett fra gjennomgangen.
 """
 7. EN SKOG SOM VOKSER
 
-Forberedelse til eksamen V2025, oppgave 9, som vi tar i uke 51.
+Forberedelse til eksamen V2025, oppgave 9, som vi tar i uke 2.
 
   a) Lag klassen Rute med tilstanden 'tom' eller 'tre', og metoden farge().
   b) Lag klassen Skog med et rutenett av Rute-objekter, som alle starter tomme.

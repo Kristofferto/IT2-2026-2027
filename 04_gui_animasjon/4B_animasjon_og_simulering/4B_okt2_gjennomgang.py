@@ -207,4 +207,4 @@ vindu.mainloop()
 #
 # Seksjon 9: lerret.bind kobler et klikk til funksjonen klikk. Hendelsen har
 # x og y i piksler. Heltallsdivisjon med STR gir kolonnen og raden.
-# not snur True til False og omvendt. Taster og klikk får en hel økt i uke 51.
+# not snur True til False og omvendt. Taster og klikk får en hel økt i uke 1.
