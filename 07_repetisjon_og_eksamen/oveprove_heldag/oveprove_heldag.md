@@ -9,8 +9,10 @@ Navn: ______________________________________
 
 Øveprøven er bygd akkurat som heldagsprøven fredag 11.12: samme oppbygning, samme anbefalte tider og samme slags oppgaver. Oppgavene og datasettet er andre enn på prøven.
 
-- **Del 1** (oppgave 1–5) gjør du på papir i timen onsdag 09.12, uten PC, på 25 minutter. Etterpå går vi gjennom svarene.
-- **Del 2** (oppgave 6–9) er frivillig øving hjemme. Skriv i `oppgave6.py` til `oppgave9.py` i mappa `oveprove_heldag`, eller kopier mappa til din egen mappe først. Datafila ligger i `data/`. Bruk den anbefalte tida, så ser du hvor langt du rekker.
+Du jobber alene med øveprøven i timen onsdag 09.12, som på prøven.
+
+- **Del 1** (oppgave 1–5) gjør du på papir, uten PC, på 25 minutter.
+- **Del 2** (oppgave 6–9) gjør du på PC resten av timen. Start med oppgave 8 og så 9. Oppgave 6 og 7, og det du ikke rekker, gjør du hjemme. Skriv i `oppgave6.py` til `oppgave9.py` i mappa `oveprove_heldag`, eller kopier mappa til din egen mappe først. Datafila ligger i `data/`. Bruk den anbefalte tida, så ser du hvor langt du rekker.
 - Løsningsforslaget kommer torsdag 10.12, så du kan sjekke deg selv før fredag.
 
 **Står du fast på en deloppgave, gå videre.** Det gjelder på prøven også.

@@ -141,11 +141,14 @@ medier.columns = range(2013, 2026)  # like mange navn som kolonner
 | filtrere | `tabell[tabell['poeng'] > 40]` |
 | to betingelser | `tabell[(tabell['a'] > 1) & (tabell['b'] == 'x')]` |
 | telle forekomster | `tabell['klasse'].value_counts()` |
+| sortere, størst først | `tabell.sort_values('poeng', ascending=False)` |
+| ny kolonne regnet fra to andre | `tabell['endring'] = tabell['2025'] - tabell['2023']` |
+| verdiene i en kolonne, uten like | `list(tabell['klasse'].unique())` |
 | snitt per gruppe | `tabell.groupby('klasse')['poeng'].mean()` |
 | navnene på radene | `tabell.index` |
 
 - I pandas er `mean()` lov. På vanlige lister regner du med løkke.
-- `NaN` betyr at tallet mangler. `mean()` hopper over det, og i en figur blir det hull i linja.
+- `NaN` betyr at tallet mangler. `mean()` hopper over det, og i en figur blir det hull i linja. Regner du med `NaN`, blir svaret `NaN`.
 - En kolonne kan gis rett til `plt.plot` og `plt.bar`, akkurat som en liste.
 
 ## Figurer
